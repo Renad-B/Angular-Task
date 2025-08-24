@@ -1,0 +1,35 @@
+<div class="movie-wrapper" *ngIf="movie; else loading">
+  <div class="movie-card card p-4 shadow-sm">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <img
+          [src]="img(movie.poster_path, 'w500')"
+          [alt]="movie.title"
+          class="img-fluid rounded shadow-sm"
+        />
+      </div>
+      <div class="col-md-8 d-flex flex-column justify-content-start">
+        <h2 class="mb-2">{{ movie.title }}</h2>
+        <p class="text-muted mb-3">
+          Release: {{ movie.release_date }} • Runtime: {{ movie.runtime }}m
+        </p>
+        <p class="mb-3">{{ movie.overview }}</p>
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="badge bg-primary" *ngFor="let g of movie.genres">{{
+            g.name
+          }}</span>
+        </div>
+        <button
+          class="btn btn-outline-primary mt-auto align-self-start"
+          (click)="goBack()"
+        >
+          ← Back to Movies
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p class="text-center mt-5">Loading movie details...</p>
+</ng-template>

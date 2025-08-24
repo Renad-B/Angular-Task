@@ -1,0 +1,44 @@
+<div class="login-wrapper d-flex justify-content-center align-items-center">
+  <mat-card class="login-card shadow-lg">
+    <div class="brand text-center mb-4">
+      <h1>MovieApp</h1>
+      <p class="subtitle">Welcome back! Please login to continue</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Username</mat-label>
+        <input
+          matInput
+          placeholder="Enter username"
+          formControlName="username"
+        />
+      </mat-form-field>
+
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          type="password"
+          placeholder="Enter password"
+          formControlName="password"
+        />
+      </mat-form-field>
+
+      <div *ngIf="error" class="error">{{ error }}</div>
+
+      <button
+        mat-flat-button
+        color="primary"
+        class="full-width mt-3"
+        [disabled]="loading"
+      >
+        {{ loading ? "Logging in…" : "Login" }}
+      </button>
+    </form>
+
+    <div class="footer text-center mt-3">
+      <small>© 2025 MovieApp</small>
+    </div>
+  </mat-card>
+</div>
